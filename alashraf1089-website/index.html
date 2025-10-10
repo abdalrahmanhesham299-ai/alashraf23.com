@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأشراف - متجر الإلكترونيات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-microchip logo-icon"></i>
+                <span class="logo-text">الأشراف</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#products">المنتجات</a></li>
+                    <li><a href="#categories">الفئات</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <div class="search-container">
+                    <input type="text" class="search-bar" id="search-bar" placeholder="ابحث عن منتج...">
+                    <i class="fas fa-search search-icon"></i>
+                    <div class="search-results" id="search-results"></div>
+                </div>
+                <div class="user-profile" id="user-profile">
+                    <div class="user-avatar" id="user-avatar">ض</div>
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <div class="profile-header">
+                            <h4>تسجيل الدخول</h4>
+                            <p>للوصول إلى حسابك</p>
+                        </div>
+                        <div class="profile-links">
+                            <a href="#" id="login-link"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="icon-btn" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <div class="icon-btn" id="wishlist-icon">
+                    <i class="far fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="auth-modal" id="login-modal">
+        <div class="auth-content">
+            <button class="close-auth" id="close-login">&times;</button>
+            <div class="auth-header">
+                <h2>مرحباً بك في الأشراف</h2>
+                <p>سجل الدخول لحسابك للاستمتاع بتجربة تسوق مخصصة</p>
+            </div>
+            <div class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">البريد الإلكتروني أو رقم الهاتف</label>
+                    <input type="text" id="login-email" placeholder="أدخل بريدك الإلكتروني أو رقم الهاتف" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">كلمة المرور</label>
+                    <input type="password" id="login-password" placeholder="أدخل كلمة المرور" required>
+                </div>
+                <button class="auth-btn" id="login-btn">تسجيل الدخول</button>
+                
+                <div class="divider">
+                    <span>أو</span>
+                </div>
+                
+                <div class="social-login">
+                    <button class="social-btn google-btn" id="google-login">
+                        <i class="fab fa-google"></i>
+                        تسجيل الدخول بـ Google
+                    </button>
+                    <button class="social-btn phone-btn" id="phone-login">
+                        <i class="fas fa-phone"></i>
+                        تسجيل الدخول برقم الهاتف
+                    </button>
+                </div>
+                
+                <div class="switch-form">
+                    <p>ليس لديك حساب؟ <a href="#" id="show-register">أنشئ حساب جديد</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="auth-modal" id="register-modal">
+        <div class="auth-content">
+            <button class="close-auth" id="close-register">&times;</button>
+            <div class="auth-header">
+                <h2>إنشاء حساب جديد</h2>
+                <p>أنشئ حسابك للوصول إلى جميع الميزات</p>
+            </div>
+            <div class="auth-form">
+                <div class="form-group">
+                    <label for="register-name">الاسم الكامل</label>
+                    <input type="text" id="register-name" placeholder="أدخل اسمك الكامل" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">البريد الإلكتروني</label>
+                    <input type="email" id="register-email" placeholder="أدخل بريدك الإلكتروني" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-phone">رقم الهاتف</label>
+                    <input type="tel" id="register-phone" placeholder="010XXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">كلمة المرور</label>
+                    <input type="password" id="register-password" placeholder="أدخل كلمة المرور" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">تأكيد كلمة المرور</label>
+                    <input type="password" id="register-confirm-password" placeholder="أعد إدخال كلمة المرور" required>
+                </div>
+                <button class="auth-btn" id="register-btn">إنشاء الحساب</button>
+                
+                <div class="switch-form">
+                    <p>لديك حساب بالفعل؟ <a href="#" id="show-login">تسجيل الدخول</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SMS Verification Modal -->
+    <div class="sms-verification-modal" id="sms-verification-modal">
+        <div class="sms-verification-content">
+            <button class="close-auth" id="close-sms-verification">&times;</button>
+            <div class="sms-verification-header">
+                <h3>رمز التحقق عبر الرسائل</h3>
+                <p>تم إرسال رمز التحقق إلى رقم هاتفك عبر الرسائل النصية</p>
+                <p id="phone-display" style="font-weight: bold; color: #4361ee; margin-top: 0.3rem;"></p>
+            </div>
+            <div class="sms-verification-code">
+                <input type="text" class="code-input" maxlength="1" id="sms-code-1">
+                <input type="text" class="code-input" maxlength="1" id="sms-code-2">
+                <input type="text" class="code-input" maxlength="1" id="sms-code-3">
+                <input type="text" class="code-input" maxlength="1" id="sms-code-4">
+                <input type="text" class="code-input" maxlength="1" id="sms-code-5">
+                <input type="text" class="code-input" maxlength="1" id="sms-code-6">
+            </div>
+            <button class="auth-btn" id="verify-sms-code">تأكيد الرمز</button>
+            <div class="resend-code">
+                <button id="resend-sms-code">إعادة إرسال الرمز (<span id="countdown">30</span>)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="empty-cart" id="empty-cart">
+                <i class="fas fa-shopping-cart" style="font-size: 2.5rem; margin-bottom: 1rem; color: #4361ee;"></i>
+                <p>سلة المشتريات فارغة</p>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;">ابدأ بالتسوق الآن!</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cart-footer" style="display: none;">
+            <div class="cart-total">
+                <span>الإجمالي:</span>
+                <span id="total-price">0 ج.م</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">اتمام الطلب</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div class="wishlist-modal" id="wishlist-modal">
+        <div class="wishlist-header">
+            <h3>المفضلة</h3>
+            <button class="close-wishlist" id="close-wishlist">&times;</button>
+        </div>
+        <div class="wishlist-items" id="wishlist-items">
+            <div class="empty-wishlist" id="empty-wishlist">
+                <i class="far fa-heart" style="font-size: 2.5rem; margin-bottom: 1rem; color: #f72585;"></i>
+                <p>قائمة المفضلة فارغة</p>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;">أضف منتجاتك المفضلة!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="product-detail-modal" id="product-detail-modal">
+        <div class="product-detail-content">
+            <button class="close-product-detail" id="close-product-detail">&times;</button>
+            <div class="product-detail-container">
+                <div class="product-detail-image">
+                    <div class="main-image" id="main-image"></div>
+                    <div class="thumbnail-images" id="thumbnail-images"></div>
+                </div>
+                <div class="product-detail-info">
+                    <div class="product-detail-brand" id="product-detail-brand"></div>
+                    <h2 class="product-detail-title" id="product-detail-title"></h2>
+                    <div class="product-detail-rating" id="product-detail-rating"></div>
+                    <div class="product-detail-price">
+                        <span class="product-detail-current-price" id="product-detail-current-price"></span>
+                        <span class="product-detail-original-price" id="product-detail-original-price"></span>
+                        <span class="product-detail-discount" id="product-detail-discount"></span>
+                    </div>
+                    <p class="product-detail-description" id="product-detail-description"></p>
+                    <ul class="product-detail-features" id="product-detail-features"></ul>
+                    <div class="product-detail-actions">
+                        <button class="add-to-cart-detail" id="add-to-cart-detail">أضف للسلة</button>
+                        <button class="wishlist-detail" id="wishlist-detail">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="compare-detail" id="compare-detail">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-detail-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-button active" data-tab="description">الوصف</button>
+                    <button class="tab-button" data-tab="specifications">المواصفات</button>
+                    <button class="tab-button" data-tab="reviews">التقييمات</button>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="description-tab">
+                        <p id="detailed-description"></p>
+                    </div>
+                    <div class="tab-pane" id="specifications-tab">
+                        <table class="specifications-table" id="specifications-table"></table>
+                    </div>
+                    <div class="tab-pane" id="reviews-tab">
+                        <div class="reviews-container">
+                            <div class="review-summary">
+                                <div class="review-average">
+                                    <div class="review-average-score" id="average-score">4.5</div>
+                                    <div class="review-average-stars" id="average-stars"></div>
+                                    <div class="review-average-count" id="review-count">128 تقييم</div>
+                                </div>
+                                <div class="review-bars">
+                                    <div class="review-bar">
+                                        <div class="review-bar-label">5</div>
+                                        <div class="review-bar-track">
+                                            <div class="review-bar-fill" style="width: 70%"></div>
+                                        </div>
+                                        <div class="review-bar-count">90</div>
+                                    </div>
+                                    <div class="review-bar">
+                                        <div class="review-bar-label">4</div>
+                                        <div class="review-bar-track">
+                                            <div class="review-bar-fill" style="width: 15%"></div>
+                                        </div>
+                                        <div class="review-bar-count">19</div>
+                                    </div>
+                                    <div class="review-bar">
+                                        <div class="review-bar-label">3</div>
+                                        <div class="review-bar-track">
+                                            <div class="review-bar-fill" style="width: 8%"></div>
+                                        </div>
+                                        <div class="review-bar-count">10</div>
+                                    </div>
+                                    <div class="review-bar">
+                                        <div class="review-bar-label">2</div>
+                                        <div class="review-bar-track">
+                                            <div class="review-bar-fill" style="width: 4%"></div>
+                                        </div>
+                                        <div class="review-bar-count">5</div>
+                                    </div>
+                                    <div class="review-bar">
+                                        <div class="review-bar-label">1</div>
+                                        <div class="review-bar-track">
+                                            <div class="review-bar-fill" style="width: 3%"></div>
+                                        </div>
+                                        <div class="review-bar-count">4</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="reviews-list" id="reviews-list"></div>
+                            <div class="write-review">
+                                <h4>اكتب تقييمك</h4>
+                                <div class="rating-input" id="rating-input">
+                                    <i class="fas fa-star rating-star" data-rating="1"></i>
+                                    <i class="fas fa-star rating-star" data-rating="2"></i>
+                                    <i class="fas fa-star rating-star" data-rating="3"></i>
+                                    <i class="fas fa-star rating-star" data-rating="4"></i>
+                                    <i class="fas fa-star rating-star" data-rating="5"></i>
+                                </div>
+                                <textarea class="review-textarea" id="review-textarea" placeholder="شارك رأيك في هذا المنتج..."></textarea>
+                                <button class="submit-review" id="submit-review">إرسال التقييم</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notification-toast">
+        <div class="notification-icon" id="notification-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="notification-content">
+            <div class="notification-title" id="notification-title">نجاح</div>
+            <div class="notification-message" id="notification-message">تمت العملية بنجاح</div>
+        </div>
+        <button class="notification-close" id="notification-close">&times;</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>الأشراف - عالم التكنولوجيا المتطور</h1>
+            <p>اكتشف أحدث الأجهزة الإلكترونية بأسعار تنافسية وضمان شامل من متجر الأشراف. من الهواتف الذكية إلى أجهزة الكمبيوتر المحمولة، كل ما تحتاجه لتكنولوجيا متطورة.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">تسوق الآن</a>
+                <a href="#categories" class="btn btn-secondary">استكشف الفئات</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>الفئات</h2>
+                <p>تصفح مجموعتنا الواسعة من الفئات المختلفة</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" data-category="phones">
+                    <i class="fas fa-mobile-alt category-icon"></i>
+                    <h3>الهواتف</h3>
+                </div>
+                <div class="category-card" data-category="laptops">
+                    <i class="fas fa-laptop category-icon"></i>
+                    <h3>اللابتوبات</h3>
+                </div>
+                <div class="category-card" data-category="tablets">
+                    <i class="fas fa-tablet-alt category-icon"></i>
+                    <h3>الأجهزة اللوحية</h3>
+                </div>
+                <div class="category-card" data-category="headphones">
+                    <i class="fas fa-headphones category-icon"></i>
+                    <h3>السماعات</h3>
+                </div>
+                <div class="category-card" data-category="cameras">
+                    <i class="fas fa-camera category-icon"></i>
+                    <h3>الكاميرات</h3>
+                </div>
+                <div class="category-card" data-category="gaming">
+                    <i class="fas fa-gamepad category-icon"></i>
+                    <h3>ألعاب</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compare Section -->
+    <section id="compare-section" class="section" style="display: none;">
+        <div class="container">
+            <div class="compare-section">
+                <div class="compare-header">
+                    <h3 class="compare-title">مقارنة المنتجات</h3>
+                    <span class="compare-count" id="compare-count">0 منتجات</span>
+                </div>
+                <div class="compare-items" id="compare-items">
+                    <div class="empty-compare" id="empty-compare">
+                        <p>لم يتم اختيار أي منتجات للمقارنة</p>
+                    </div>
+                </div>
+                <div class="compare-actions" id="compare-actions" style="display: none;">
+                    <button class="compare-button" id="compare-button">مقارنة</button>
+                    <button class="clear-compare" id="clear-compare">مسح الكل</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>أحدث المنتجات</h2>
+                <p>اكتشف أحدث الأجهزة الإلكترونية بمواصفات متطورة وأسعار مميزة من الأشراف</p>
+            </div>
+            
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-header">
+                    <h3 class="filter-title">تصفية المنتجات</h3>
+                    <button class="filter-toggle" id="filter-toggle">
+                        <span>إظهار الفلاتر</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div class="filter-content" id="filter-content">
+                    <div class="filter-group">
+                        <h4>الفئة</h4>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-phones" class="filter-checkbox" data-category="phones">
+                            <label for="filter-phones">الهواتف</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-laptops" class="filter-checkbox" data-category="laptops">
+                            <label for="filter-laptops">اللابتوبات</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-tablets" class="filter-checkbox" data-category="tablets">
+                            <label for="filter-tablets">الأجهزة اللوحية</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-headphones" class="filter-checkbox" data-category="headphones">
+                            <label for="filter-headphones">السماعات</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-cameras" class="filter-checkbox" data-category="cameras">
+                            <label for="filter-cameras">الكاميرات</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-gaming" class="filter-checkbox" data-category="gaming">
+                            <label for="filter-gaming">ألعاب</label>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h4>السعر</h4>
+                        <div class="price-range">
+                            <input type="number" class="price-input" id="min-price" placeholder="الحد الأدنى">
+                            <span>-</span>
+                            <input type="number" class="price-input" id="max-price" placeholder="الحد الأعلى">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h4>العلامة التجارية</h4>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-apple" class="filter-checkbox" data-brand="Apple">
+                            <label for="filter-apple">Apple</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-samsung" class="filter-checkbox" data-brand="Samsung">
+                            <label for="filter-samsung">Samsung</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-dell" class="filter-checkbox" data-brand="Dell">
+                            <label for="filter-dell">Dell</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-sony" class="filter-checkbox" data-brand="Sony">
+                            <label for="filter-sony">Sony</label>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h4>التقييم</h4>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-5stars" class="filter-checkbox" data-rating="5">
+                            <label for="filter-5stars">5 نجوم</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-4stars" class="filter-checkbox" data-rating="4">
+                            <label for="filter-4stars">4 نجوم فأكثر</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-3stars" class="filter-checkbox" data-rating="3">
+                            <label for="filter-3stars">3 نجوم فأكثر</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="apply-filter" id="apply-filter">تطبيق الفلاتر</button>
+                    <button class="reset-filter" id="reset-filter">إعادة تعيين</button>
+                </div>
+            </div>
+            
+            <!-- Sort Section -->
+            <div class="sort-section">
+                <div class="results-count" id="results-count">عرض 8 منتجات</div>
+                <div class="sort-dropdown">
+                    <button class="sort-button" id="sort-button">
+                        <span>الترتيب حسب</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="sort-options" id="sort-options">
+                        <div class="sort-option active" data-sort="default">الافتراضي</div>
+                        <div class="sort-option" data-sort="price-low">السعر: من الأقل إلى الأعلى</div>
+                        <div class="sort-option" data-sort="price-high">السعر: من الأعلى إلى الأقل</div>
+                        <div class="sort-option" data-sort="rating">التقييم</div>
+                        <div class="sort-option" data-sort="newest">الأحدث</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card" data-id="1" data-category="phones" data-brand="Apple" data-price="32999" data-rating="4.5">
+                    <span class="product-badge">عرض خاص</span>
+                    <div class="product-image" style="background-image: url('https://placehold.co/300x250/0d1b2a/4cc9f0?text=iPhone+15');">
+                        <div class="product-quick-view" data-id="1">عرض سريع</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Apple</div>
+                        <h3>آيفون 15 برو ماكس</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(128 تقييم)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">32,999 ج.م</span>
+                            <span class="original-price">38,999 ج.م</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="1" data-name="آيفون 15 برو ماكس" data-price="32999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=iPhone+15">أضف للسلة</button>
+                            <button class="wishlist-btn" data-id="1" data-name="آيفون 15 برو ماكس" data-price="32999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=iPhone+15">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="compare-btn" data-id="1" data-name="آيفون 15 برو ماكس" data-price="32999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=iPhone+15">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card" data-id="2" data-category="phones" data-brand="Samsung" data-price="41999" data-rating="5">
+                    <span class="product-badge">جديد</span>
+                    <div class="product-image" style="background-image: url('https://placehold.co/300x250/0d1b2a/4cc9f0?text=Samsung+S24');">
+                        <div class="product-quick-view" data-id="2">عرض سريع</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Samsung</div>
+                        <h3>جالكسي إس 24 الترا</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(94 تقييم)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">41,999 ج.م</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="2" data-name="جالكسي إس 24 الترا" data-price="41999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=Samsung+S24">أضف للسلة</button>
+                            <button class="wishlist-btn" data-id="2" data-name="جالكسي إس 24 الترا" data-price="41999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=Samsung+S24">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="compare-btn" data-id="2" data-name="جالكسي إس 24 الترا" data-price="41999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=Samsung+S24">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card" data-id="3" data-category="laptops" data-brand="Apple" data-price="64999" data-rating="4.5">
+                    <div class="product-image" style="background-image: url('https://placehold.co/300x250/0d1b2a/4cc9f0?text=MacBook+Pro');">
+                        <div class="product-quick-view" data-id="3">عرض سريع</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Apple</div>
+                        <h3>ماك بوك برو M3</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(76 تقييم)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">64,999 ج.م</span>
+                            <span class="original-price">69,999 ج.م</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="3" data-name="ماك بوك برو M3" data-price="64999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=MacBook+Pro">أضف للسلة</button>
+                            <button class="wishlist-btn" data-id="3" data-name="ماك بوك برو M3" data-price="64999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=MacBook+Pro">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="compare-btn" data-id="3" data-name="ماك بوك برو M3" data-price="64999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=MacBook+Pro">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card" data-id="4" data-category="laptops" data-brand="Dell" data-price="38999" data-rating="4">
+                    <span class="product-badge">تخفيض</span>
+                    <div class="product-image" style="background-image: url('https://placehold.co/300x250/0d1b2a/4cc9f0?text=Dell+XPS');">
+                        <div class="product-quick-view" data-id="4">عرض سريع</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Dell</div>
+                        <h3>ديل إكس بي إس 15</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(42 تقييم)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">38,999 ج.م</span>
+                            <span class="original-price">45,999 ج.م</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="4" data-name="ديل إكس بي إس 15" data-price="38999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=Dell+XPS">أضف للسلة</button>
+                            <button class="wishlist-btn" data-id="4" data-name="ديل إكس بي إس 15" data-price="38999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=Dell+XPS">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="compare-btn" data-id="4" data-name="ديل إكس بي إس 15" data-price="38999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=Dell+XPS">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card" data-id="5" data-category="tablets" data-brand="Apple" data-price="18999" data-rating="4.5">
+                    <div class="product-image" style="background-image: url('https://placehold.co/300x250/0d1b2a/4cc9f0?text=iPad+Pro');">
+                        <div class="product-quick-view" data-id="5">عرض سريع</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Apple</div>
+                        <h3>آيباد برو M2</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(56 تقييم)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">18,999 ج.م</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="5" data-name="آيباد برو M2" data-price="18999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=iPad+Pro">أضف للسلة</button>
+                            <button class="wishlist-btn" data-id="5" data-name="آيباد برو M2" data-price="18999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=iPad+Pro">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="compare-btn" data-id="5" data-name="آيباد برو M2" data-price="18999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=iPad+Pro">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card" data-id="6" data-category="headphones" data-brand="Sony" data-price="8999" data-rating="4">
+                    <div class="product-image" style="background-image: url('https://placehold.co/300x250/0d1b2a/4cc9f0?text=Sony+WH-1000XM5');">
+                        <div class="product-quick-view" data-id="6">عرض سريع</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Sony</div>
+                        <h3>سوني WH-1000XM5</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(38 تقييم)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">8,999 ج.م</span>
+                            <span class="original-price">10,999 ج.م</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="6" data-name="سوني WH-1000XM5" data-price="8999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=Sony+WH-1000XM5">أضف للسلة</button>
+                            <button class="wishlist-btn" data-id="6" data-name="سوني WH-1000XM5" data-price="8999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=Sony+WH-1000XM5">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="compare-btn" data-id="6" data-name="سوني WH-1000XM5" data-price="8999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=Sony+WH-1000XM5">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="product-card" data-id="7" data-category="cameras" data-brand="Sony" data-price="24999" data-rating="5">
+                    <span class="product-badge">جديد</span>
+                    <div class="product-image" style="background-image: url('https://placehold.co/300x250/0d1b2a/4cc9f0?text=Sony+A7R+V');">
+                        <div class="product-quick-view" data-id="7">عرض سريع</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Sony</div>
+                        <h3>سوني A7R V</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(21 تقييم)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">24,999 ج.م</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="7" data-name="سوني A7R V" data-price="24999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=Sony+A7R+V">أضف للسلة</button>
+                            <button class="wishlist-btn" data-id="7" data-name="سوني A7R V" data-price="24999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=Sony+A7R+V">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="compare-btn" data-id="7" data-name="سوني A7R V" data-price="24999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=Sony+A7R+V">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="product-card" data-id="8" data-category="gaming" data-brand="Sony" data-price="12999" data-rating="4.5">
+                    <div class="product-image" style="background-image: url('https://placehold.co/300x250/0d1b2a/4cc9f0?text=PlayStation+5');">
+                        <div class="product-quick-view" data-id="8">عرض سريع</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Sony</div>
+                        <h3>بلاي ستيشن 5</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(87 تقييم)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">12,999 ج.م</span>
+                            <span class="original-price">14,999 ج.م</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="8" data-name="بلاي ستيشن 5" data-price="12999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=PlayStation+5">أضف للسلة</button>
+                            <button class="wishlist-btn" data-id="8" data-name="بلاي ستيشن 5" data-price="12999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=PlayStation+5">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="compare-btn" data-id="8" data-name="بلاي ستيشن 5" data-price="12999" data-image="https://placehold.co/300x250/0d1b2a/4cc9f0?text=PlayStation+5">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>الأشراف</h3>
+                    <p>متجر إلكترونيات رائد يقدم أحدث الأجهزة التقنية بأسعار تنافسية وجودة مضمونة من الأشراف.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <a href="#home">الرئيسية</a>
+                    <a href="#products">المنتجات</a>
+                    <a href="#categories">الفئات</a>
+                    <a href="#">العروض الخاصة</a>
+                </div>
+                <div class="footer-column">
+                    <h3>الفئات</h3>
+                    <a href="#">الهواتف الذكية</a>
+                    <a href="#">اللابتوبات</a>
+                    <a href="#">الأجهزة اللوحية</a>
+                    <a href="#">الإكسسوارات</a>
+                    <a href="#">الكاميرات</a>
+                </div>
+                <div class="footer-column">
+                    <h3>تواصل معنا</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt contact-icon"></i>
+                        <span>2 متفرع من شارع المنشية، فيصل، قسم الجيزة، محافظة الجيزة 3710510</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone contact-icon"></i>
+                        <span>[YOUR_PHONE_NUMBER]</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope contact-icon"></i>
+                        <span>info@alashraf.com</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fab fa-whatsapp contact-icon"></i>
+                        <span>[YOUR_WHATSAPP_NUMBER]</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 الأشراف. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
